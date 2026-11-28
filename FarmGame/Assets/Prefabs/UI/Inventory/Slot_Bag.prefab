@@ -88,6 +88,7 @@ GameObject:
   - component: {fileID: 3489160904490673937}
   - component: {fileID: 4121360888825332294}
   - component: {fileID: 734463439048830919}
+  - component: {fileID: 1409846473481176459}
   m_Layer: 5
   m_Name: Slot_Bag
   m_TagString: Untagged
@@ -219,8 +220,8 @@ MonoBehaviour:
   isSelected: 0
   slotIndex: 0
   itemDetails:
-    ItemId: 0
-    ItemName: 
+    itemId: 0
+    itemName: 
     itemType: 0
     itemIcon: {fileID: 0}
     itemOnWorldSprite: {fileID: 0}
@@ -232,6 +233,18 @@ MonoBehaviour:
     itemPrice: 0
     sellPercentage: 0
   itemAmount: 0
+--- !u!114 &1409846473481176459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3284425665478290167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 843d29dccba5d0d4ea8eb8491a6d6e76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5108560657525004959
 GameObject:
   m_ObjectHideFlags: 0

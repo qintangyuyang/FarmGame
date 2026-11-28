@@ -7,6 +7,7 @@ namespace MFarm.Inventory
 {
     public class InventoryUI : MonoBehaviour
     {
+        public ItemToolTip itemToolTip;
         [Header("拖拽图片")]
         public Image dragImage;
         [Header("玩家背包UI")]
