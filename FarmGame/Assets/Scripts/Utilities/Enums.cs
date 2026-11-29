@@ -53,3 +53,8 @@ public enum PartName
     Arm,
     Tool
 }
+
+public enum Season
+{
+    春天, 夏天, 秋天, 冬天
+}
