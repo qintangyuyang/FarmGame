@@ -12,14 +12,20 @@ public class Player : MonoBehaviour
     //移动方向的整合
     private Vector2 movementInput;
 
+    //获取身体上各个部位的animator
+    private Animator[] animators;
+    private bool isMoving;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        animators = GetComponentsInChildren<Animator>();
     }
 
     void Update()
     {
         PlayerInput();
+        SwitchAnimation();
     }
 
     void FixedUpdate()
@@ -31,22 +37,34 @@ public class Player : MonoBehaviour
     {
         //将键盘输入的上下左右值赋值给inputX,inputY
         //移动限制,只能上下左右横向移动,限制斜方向移动
-        if (inputY == 0)
+        // if (inputY == 0)
+        // {
+        //     inputX = Input.GetAxisRaw("Horizontal");
+        // }
+        // if (inputX == 0)
+        // {
+        //     inputY = Input.GetAxisRaw("Vertical");
+        // }
+
+
+        inputX = Input.GetAxisRaw("Horizontal");
+        inputY = Input.GetAxisRaw("Vertical");
+        //如果走的是斜方向要限制速度,不然表现的效果就是斜方向走比横向快
+        if (inputX != 0 && inputY != 0)
         {
-            inputX = Input.GetAxisRaw("Horizontal");
-        }
-        if (inputX == 0)
-        {
-            inputY = Input.GetAxisRaw("Vertical");
+            inputX = inputX * 0.6f;
+            inputY = inputY * 0.6f;
         }
 
-        //如果走的是斜方向要限制速度,不然表现的效果就是斜方向走比横向快
-        // if (inputX != 0 && inputY != 0)
-        // {
-        //     inputX = inputX * 0.6f;
-        //     inputY = inputY * 0.6f;
-        // }
+        //按下Shift后进行走路
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            inputX = inputX * 0.5f;
+            inputY = inputY * 0.5f;
+        }
+
         movementInput = new Vector2(inputX, inputY);
+        isMoving = movementInput != Vector2.zero;
     }
 
     private void Movement()
@@ -54,4 +72,18 @@ public class Player : MonoBehaviour
         //刚体移动
         rb.MovePosition(rb.position + movementInput * speed * Time.deltaTime);
     }
+
+    private void SwitchAnimation()
+    {
+        foreach (var anim in animators)
+        {
+            anim.SetBool("isMoving", isMoving);
+            if (isMoving)
+            {
+                anim.SetFloat("InputX", inputX);
+                anim.SetFloat("InputY", inputY);
+            }
+        }
+    }
+
 }
