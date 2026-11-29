@@ -19,6 +19,12 @@ public class TimeManager : MonoBehaviour
         NewGameTime();
     }
 
+    void Start()
+    {
+        EventHandler.CallGameDateEvent(gameHour, gameDay, gameMonth, gameYear, gameSeason);
+        EventHandler.CallGameMinuteEvent(gameMinute, gameHour);
+    }
+
     void Update()
     {
         if (!gameClickPause)
@@ -27,6 +33,14 @@ public class TimeManager : MonoBehaviour
             if (tikTime > Settings.secondThreshold)
             {
                 tikTime -= Settings.secondThreshold;
+                UpdateGameTime();
+            }
+        }
+
+        if (Input.GetKey(KeyCode.T))
+        {
+            for (int i = 0; i < 60; i++)
+            {
                 UpdateGameTime();
             }
         }
@@ -96,7 +110,9 @@ public class TimeManager : MonoBehaviour
                         }
                     }
                 }
+                EventHandler.CallGameDateEvent(gameHour, gameDay, gameMonth, gameYear, gameSeason);
             }
+            EventHandler.CallGameMinuteEvent(gameMinute, gameHour);
         }
         //Debug.Log("Second:" + gameSecond + "_" + "Minute:" + gameMinute);
     }
