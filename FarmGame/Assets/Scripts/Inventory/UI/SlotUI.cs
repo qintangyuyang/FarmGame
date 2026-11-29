@@ -75,6 +75,12 @@ namespace MFarm.Inventory
             isSelected = !isSelected;
 
             inventoryUI.UpdateSlotHightlight(slotIndex);
+
+            if (slotType == SlotType.Bag)
+            {
+                //通知物品被选中
+                EventHandler.CallItemSelectEvent(itemDetails, isSelected);
+            }
         }
 
         public void OnBeginDrag(PointerEventData eventData)

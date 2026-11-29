@@ -12,8 +12,14 @@ public static class EventHandler
     }
 
     public static event Action<int, Vector3> InstantiateItemInScene;
-    public static void CallInstantiateItemInScene(int ID,Vector3 pos)
+    public static void CallInstantiateItemInScene(int ID, Vector3 pos)
     {
         InstantiateItemInScene?.Invoke(ID, pos);
+    }
+
+    public static event Action<ItemDetails, bool> ItemSelectEvent;
+    public static void CallItemSelectEvent(ItemDetails itemDetails, bool isSelect)
+    {
+        ItemSelectEvent?.Invoke(itemDetails, isSelect);
     }
 }
