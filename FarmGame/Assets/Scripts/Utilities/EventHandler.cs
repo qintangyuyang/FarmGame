@@ -30,8 +30,14 @@ public static class EventHandler
     }
 
     public static event Action<int, int, int, int, Season> GameDateEvent;
-    public static void CallGameDateEvent(int hour,int day,int month,int year,Season season)
+    public static void CallGameDateEvent(int hour, int day, int month, int year, Season season)
     {
         GameDateEvent?.Invoke(hour, day, month, year, season);
+    }
+
+    public static event Action<string, Vector3> TransitionEvent;
+    public static void CallTransitionEvent(string sceneName,Vector3 pos)
+    {
+        TransitionEvent?.Invoke(sceneName, pos);
     }
 }
