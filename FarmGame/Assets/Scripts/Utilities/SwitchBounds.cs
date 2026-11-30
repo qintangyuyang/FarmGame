@@ -3,11 +3,16 @@ using UnityEngine;
 
 public class SwitchBounds : MonoBehaviour
 {
-    // TODO Fix
-    void Start()
+    void OnEnable()
     {
-        SwitchConfinerShape();
+        EventHandler.AfterSceneLoadedEvent += SwitchConfinerShape;
     }
+
+    void OnDisable()
+    {
+        EventHandler.AfterSceneLoadedEvent -= SwitchConfinerShape;
+    }
+
     private void SwitchConfinerShape()
     {
         PolygonCollider2D confinerShape = GameObject.FindGameObjectWithTag("BoundsConfiner").GetComponent<PolygonCollider2D>();

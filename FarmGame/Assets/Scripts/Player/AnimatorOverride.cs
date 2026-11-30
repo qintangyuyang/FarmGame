@@ -22,11 +22,19 @@ public class AnimatorOverride : MonoBehaviour
     void OnEnable()
     {
         EventHandler.ItemSelectEvent += OnItemSelectedEvent;
+        EventHandler.BeforeSceneUnloadEvent += OnBeforeSceneUnloadEvent;
     }
 
     void OnDisable()
     {
         EventHandler.ItemSelectEvent -= OnItemSelectedEvent;
+        EventHandler.BeforeSceneUnloadEvent -= OnBeforeSceneUnloadEvent;
+    }
+
+    private void OnBeforeSceneUnloadEvent()
+    {
+        holdItem.enabled = false;
+        SwitchAnimator(PartType.None);
     }
 
     private void OnItemSelectedEvent(ItemDetails itemDetails, bool isSelected)

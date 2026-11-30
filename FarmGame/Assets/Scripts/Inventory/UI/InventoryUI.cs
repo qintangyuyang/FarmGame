@@ -18,11 +18,13 @@ namespace MFarm.Inventory
         void OnEnable()
         {
             EventHandler.UpdateInventoryUI += OnUpdateInventoryUI;
+            EventHandler.BeforeSceneUnloadEvent += OnBeforeSceneUnloadEvent;
         }
 
         void OnDisable()
         {
             EventHandler.UpdateInventoryUI -= OnUpdateInventoryUI;
+            EventHandler.BeforeSceneUnloadEvent -= OnBeforeSceneUnloadEvent;
         }
 
         void Start()
@@ -42,6 +44,11 @@ namespace MFarm.Inventory
             {
                 OpenBagUI();
             }
+        }
+
+        private void OnBeforeSceneUnloadEvent()
+        {
+            UpdateSlotHightlight(-1);
         }
 
         /// <summary>

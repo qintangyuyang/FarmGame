@@ -12,13 +12,15 @@ namespace MFarm.Inventory
         void OnEnable()
         {
             EventHandler.InstantiateItemInScene += OnInstantiateInScene;
+            EventHandler.AfterSceneLoadedEvent += OnAfterSceneLoadedEvent;
         }
         void OnDisable()
         {
             EventHandler.InstantiateItemInScene -= OnInstantiateInScene;
+            EventHandler.AfterSceneLoadedEvent -= OnAfterSceneLoadedEvent;
         }
 
-        void Start()
+        private void OnAfterSceneLoadedEvent()
         {
             itemParent = GameObject.FindWithTag("ItemParent").transform;
         }
