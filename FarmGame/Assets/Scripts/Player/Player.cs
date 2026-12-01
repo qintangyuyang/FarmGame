@@ -54,16 +54,21 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        if(inputDisable== false)
+        if (!inputDisable)
         {
-            PlayerInput();   
+            PlayerInput();
+        }
+        else
+        {
+            isMoving = false;
         }
         SwitchAnimation();
     }
 
     void FixedUpdate()
     {
-        Movement();
+        if (!inputDisable)
+            Movement();
     }
 
     private void PlayerInput()
