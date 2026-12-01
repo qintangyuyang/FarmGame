@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56869aaff4f2fca488899e53bdb92508, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statrSceneName: 02.Home
+  statrSceneName: 01.Field
 --- !u!1 &251697925
 GameObject:
   m_ObjectHideFlags: 0

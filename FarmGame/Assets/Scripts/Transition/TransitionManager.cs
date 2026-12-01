@@ -7,6 +7,7 @@ namespace MFarm.Transition
 {
     public class TransitionManager : MonoBehaviour
     {
+        [SceneName]
         public string statrSceneName = string.Empty;
 
         void Start()
