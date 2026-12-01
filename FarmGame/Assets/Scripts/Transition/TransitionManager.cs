@@ -46,8 +46,8 @@ namespace MFarm.Transition
 
             //移动人物坐标
             EventHandler.CallMoveToPosition(targetPosition);
-            yield return Fade(0);
             EventHandler.CallAfterSceneLoadedEvent();
+            yield return Fade(0);
         }
 
         private void OnTransitionEvent(string sceneName, Vector3 pos)
