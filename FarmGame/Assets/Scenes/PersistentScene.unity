@@ -872,6 +872,52 @@ MonoBehaviour:
   - partType: 1
     partName: 2
     animatorOverrideController: {fileID: 22100000, guid: 86ceac97616e3d6409fd5dcd97e60ea8, type: 2}
+--- !u!1 &614969300
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 614969302}
+  - component: {fileID: 614969301}
+  m_Layer: 0
+  m_Name: GridMap Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &614969301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614969300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae32d3c2c0501434e95ec90b7a44d53f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mapDataLists:
+  - {fileID: 11400000, guid: 57a7088375c79344195498aa04f077d2, type: 2}
+--- !u!4 &614969302
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 614969300}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.64999, y: -12.269579, z: -0.1538498}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &734673192
 GameObject:
   m_ObjectHideFlags: 3
@@ -1336,3 +1382,4 @@ SceneRoots:
   - {fileID: 298913651}
   - {fileID: 780392399}
   - {fileID: 111320801}
+  - {fileID: 614969302}
