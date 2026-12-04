@@ -13,10 +13,11 @@ namespace MFarm.Transition
         private CanvasGroup fadeCanvasGroup;
         private bool isFade;
 
-        void Start()
+        IEnumerator Start()
         {
-            StartCoroutine(LoadSceneSetActive(statrSceneName));
             fadeCanvasGroup = FindObjectOfType<CanvasGroup>();
+            yield return StartCoroutine(LoadSceneSetActive(statrSceneName));
+            EventHandler.CallAfterSceneLoadedEvent();
         }
 
         void OnEnable()
