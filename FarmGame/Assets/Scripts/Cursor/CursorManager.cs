@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MFarm.Map;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -19,6 +20,11 @@ public class CursorManager : MonoBehaviour
     private Vector3Int mouseGridPos;
 
     private bool CursorEnable;
+    private bool cursorPositionValid;
+
+    private ItemDetails currentItem;
+
+    private Transform PlayerTransform => FindObjectOfType<Player>().transform;
 
     void OnEnable()
     {
@@ -70,7 +76,6 @@ public class CursorManager : MonoBehaviour
     private void OnAfterSceneLoadedEvent()
     {
         currentGrid = FindObjectOfType<Grid>();
-        CursorEnable = true;
     }
 
     /// <summary>
@@ -83,14 +88,40 @@ public class CursorManager : MonoBehaviour
         cursorImage.color = new Color(1, 1, 1, 1);
     }
 
+    /// <summary>
+    /// 设置鼠标为有效状态
+    /// </summary>
+    private void SetCursorValid()
+    {
+        cursorPositionValid = true;
+        cursorImage.color = new Color(1, 1, 1, 1);
+    }
+
+    /// <summary>
+    /// 设置鼠标为无效状态
+    /// </summary>
+    private void SetCursorInvalid()
+    {
+        cursorPositionValid = false;
+        cursorImage.color = new Color(1, 0, 0, 0.5f);
+    }
+
+    /// <summary>
+    /// 物品选择事件
+    /// </summary>
+    /// <param name="itemDetails"></param>
+    /// <param name="isSelected"></param>
     private void OnItemSelectEvent(ItemDetails itemDetails, bool isSelected)
     {
         if (!isSelected)
         {
+            currentItem = null;
+            CursorEnable = false;
             currentSprite = normal;
         }
         else
         {
+            currentItem = itemDetails;
             //TODO: 这里的currentSprite是当前鼠标图片，itemDetails.itemType是物品类型，根据物品类型来设置鼠标图片
             currentSprite = itemDetails.itemType switch
             {
@@ -104,6 +135,7 @@ public class CursorManager : MonoBehaviour
                 ItemType.Furniture => tool,
                 _ => normal,
             };
+            CursorEnable = true;
         }
     }
 
@@ -113,6 +145,30 @@ public class CursorManager : MonoBehaviour
         mouseGridPos = currentGrid.WorldToCell(mouseWorldPos);
 
         //Debug.Log("鼠标世界坐标: " + mouseWorldPos + " 鼠标网格坐标: " + mouseGridPos);
+
+        var playerGridPos = currentGrid.WorldToCell(PlayerTransform.position);
+        //判断在使用范围内
+        if (Mathf.Abs(mouseGridPos.x - playerGridPos.x) > currentItem.itemUseRadius || Mathf.Abs(mouseGridPos.y - playerGridPos.y) > currentItem.itemUseRadius)
+        {
+            SetCursorInvalid();
+            return;
+        }
+
+        TileDetails currentTile = GridMapManager.Instance.GetTileDetailsOnMousePosition(mouseGridPos);
+
+        if (currentTile != null)
+        {
+            switch (currentItem.itemType)
+            {
+                case ItemType.Commodity:
+                    if (currentTile.canDropItem && currentItem.canDropped) SetCursorValid(); else SetCursorInvalid();
+                    break;
+            }
+        }
+        else
+        {
+            SetCursorInvalid();
+        }
     }
 
     /// <summary>

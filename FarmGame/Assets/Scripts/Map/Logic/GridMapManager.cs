@@ -91,7 +91,7 @@ namespace MFarm.Map
         /// </summary>
         /// <param name="mouseGridPos">鼠标网格坐标</param>
         /// <returns></returns>
-        private TileDetails GetTileDetailsOnMousePosition(Vector3Int mouseGridPos)
+        public TileDetails GetTileDetailsOnMousePosition(Vector3Int mouseGridPos)
         {
             string key = mouseGridPos.x + "x" + mouseGridPos.y + "y" + SceneManager.GetActiveScene().name;
             return GetTileDetails(key);
