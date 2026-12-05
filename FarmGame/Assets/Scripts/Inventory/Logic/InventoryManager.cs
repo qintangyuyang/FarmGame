@@ -11,9 +11,24 @@ namespace MFarm.Inventory
         [Header("玩家背包数据")]
         public InventoryBag_SO playerBag;
 
+        void OnEnable()
+        {
+            EventHandler.DropItemEvent += OnDropItemEvent;
+        }
+
+        void Ondisabled()
+        {
+            EventHandler.DropItemEvent -= OnDropItemEvent;
+        }
+
         void Start()
         {
             EventHandler.CallUpdataInventoryUI(InventoryLocation.Player, playerBag.itemList);
+        }
+
+        private void OnDropItemEvent(int itemId, Vector3 vector)
+        {
+            RemoveItem(itemId, 1);
         }
 
         /// <summary>根据id快速找到物品详情</summary>
@@ -131,6 +146,28 @@ namespace MFarm.Inventory
             }
 
             EventHandler.CallUpdataInventoryUI(InventoryLocation.Player, playerBag.itemList);
+        }
+
+        /// <summary>
+        /// 从背包中移除物品
+        /// </summary>
+        /// <param name="ID">物品ID</param>
+        /// <param name="removeAmount">移除数量</param>
+        private void RemoveItem(int ID, int removeAmount)
+        {
+            var index = GetItemIndexInBag(ID);
+            if (playerBag.itemList[index].itemAmount > removeAmount)
+            {
+                var amount = playerBag.itemList[index].itemAmount - removeAmount;
+                var item = new InventoryItem { itemID = ID, itemAmount = amount };
+                playerBag.itemList[index] = item;
+            }
+            else if (playerBag.itemList[index].itemAmount == removeAmount)
+            {
+                playerBag.itemList[index] = new InventoryItem();
+            }
+            EventHandler.CallUpdataInventoryUI(InventoryLocation.Player, playerBag.itemList);
+
         }
     }
 }

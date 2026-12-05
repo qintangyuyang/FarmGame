@@ -28,6 +28,7 @@ public class Player : MonoBehaviour
         EventHandler.BeforeSceneUnloadEvent += OnBeforeSceneUnloadEvent;
         EventHandler.AfterSceneLoadedEvent += OnAfterSceneLoadedEvent;
         EventHandler.MoveToPosition += OnMoveToPosition;
+        EventHandler.MouseClickEvent += OnMouseClickEvent;
     }
 
     void OnDisable()
@@ -35,11 +36,18 @@ public class Player : MonoBehaviour
         EventHandler.BeforeSceneUnloadEvent -= OnBeforeSceneUnloadEvent;
         EventHandler.AfterSceneLoadedEvent -= OnAfterSceneLoadedEvent;
         EventHandler.MoveToPosition -= OnMoveToPosition;
+        EventHandler.MouseClickEvent -= OnMouseClickEvent;
     }
 
     private void OnMoveToPosition(Vector3 targetPosition)
     {
         transform.position = targetPosition;
+    }
+
+    private void OnMouseClickEvent(Vector3 mouseWorldPos, ItemDetails itemDetails)
+    {
+        //TODO:执行动画
+        EventHandler.CallExecuteActionAfterAnimation(mouseWorldPos, itemDetails);
     }
 
     private void OnAfterSceneLoadedEvent()

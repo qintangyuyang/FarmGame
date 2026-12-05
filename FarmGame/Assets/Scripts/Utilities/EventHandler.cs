@@ -17,6 +17,12 @@ public static class EventHandler
         InstantiateItemInScene?.Invoke(ID, pos);
     }
 
+    public static event Action<int, Vector3> DropItemEvent;
+    public static void CallDropItemEvent(int ID, Vector3 pos)
+    {
+        DropItemEvent?.Invoke(ID, pos);
+    }
+
     public static event Action<ItemDetails, bool> ItemSelectEvent;
     public static void CallItemSelectEvent(ItemDetails itemDetails, bool isSelect)
     {
@@ -57,5 +63,17 @@ public static class EventHandler
     public static void CallMoveToPosition(Vector3 targetPosition)
     {
         MoveToPosition?.Invoke(targetPosition);
+    }
+
+    public static event Action<Vector3, ItemDetails> MouseClickEvent;
+    public static void CallMouseClickEvent(Vector3 mouseWorldPos, ItemDetails itemDetails)
+    {
+        MouseClickEvent?.Invoke(mouseWorldPos, itemDetails);
+    }
+
+    public static event Action<Vector3, ItemDetails> ExecuteActionAfterAnimation;
+    public static void CallExecuteActionAfterAnimation(Vector3 mouseWorldPos, ItemDetails itemDetails)
+    {
+        ExecuteActionAfterAnimation?.Invoke(mouseWorldPos, itemDetails);
     }
 }

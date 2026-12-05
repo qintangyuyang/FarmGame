@@ -17,12 +17,14 @@ namespace MFarm.Inventory
         void OnEnable()
         {
             EventHandler.InstantiateItemInScene += OnInstantiateInScene;
+            EventHandler.DropItemEvent += OnDropItemEvent;
             EventHandler.BeforeSceneUnloadEvent += OnBeforeSceneUnloadEvent;
             EventHandler.AfterSceneLoadedEvent += OnAfterSceneLoadedEvent;
         }
         void OnDisable()
         {
             EventHandler.InstantiateItemInScene -= OnInstantiateInScene;
+            EventHandler.DropItemEvent -= OnDropItemEvent;
             EventHandler.BeforeSceneUnloadEvent -= OnBeforeSceneUnloadEvent;
             EventHandler.AfterSceneLoadedEvent -= OnAfterSceneLoadedEvent;
         }
@@ -45,6 +47,13 @@ namespace MFarm.Inventory
         /// <param name="pos"></param>
         private void OnInstantiateInScene(int ID, Vector3 pos)
         {
+            var item = Instantiate(itemPrefab, pos, Quaternion.identity, itemParent);
+            item.itemID = ID;
+        }
+
+        private void OnDropItemEvent(int ID, Vector3 pos)
+        {
+            //TODO:扔东西效果
             var item = Instantiate(itemPrefab, pos, Quaternion.identity, itemParent);
             item.itemID = ID;
         }

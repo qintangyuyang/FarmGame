@@ -34,7 +34,7 @@ namespace MFarm.Inventory
         void Start()
         {
             isSelected = false;
-            if (itemDetails.itemId == 0)
+            if (itemDetails == null)
             {
                 UpdataEmptySlot();
             }
@@ -63,7 +63,11 @@ namespace MFarm.Inventory
             if (isSelected)
             {
                 isSelected = false;
+
+                inventoryUI.UpdateSlotHightlight(-1);
+                EventHandler.CallItemSelectEvent(itemDetails, isSelected);
             }
+            itemDetails = null;
             slotImage.enabled = false;
             amountText.text = string.Empty;
             button.interactable = false;
@@ -71,7 +75,7 @@ namespace MFarm.Inventory
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (itemAmount == 0) return;
+            if (itemDetails == null) return;
             isSelected = !isSelected;
 
             inventoryUI.UpdateSlotHightlight(slotIndex);
