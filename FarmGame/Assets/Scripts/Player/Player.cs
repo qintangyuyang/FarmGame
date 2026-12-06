@@ -17,6 +17,11 @@ public class Player : MonoBehaviour
     private bool isMoving;
     private bool inputDisable;
 
+    //动画使用工具
+    private float mouseX;
+    private float mouseY;
+    private bool useTool;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -47,7 +52,46 @@ public class Player : MonoBehaviour
     private void OnMouseClickEvent(Vector3 mouseWorldPos, ItemDetails itemDetails)
     {
         //TODO:执行动画
+        if (itemDetails.itemType != ItemType.Seed && itemDetails.itemType != ItemType.Commodity && itemDetails.itemType != ItemType.Furniture)
+        {
+            mouseX = mouseWorldPos.x - transform.position.x;
+            mouseY = mouseWorldPos.y - transform.position.y;
+
+            if (Mathf.Abs(mouseX) > Mathf.Abs(mouseY))
+            {
+                mouseY = 0;
+            }
+            else
+            {
+                mouseX = 0;
+            }
+
+            StartCoroutine(UseToolRoutine(mouseWorldPos, itemDetails));
+        }
+        else
+        {
+            EventHandler.CallExecuteActionAfterAnimation(mouseWorldPos, itemDetails);
+        }
+    }
+
+    private IEnumerator UseToolRoutine(Vector3 mouseWorldPos, ItemDetails itemDetails)
+    {
+        useTool = true;
+        inputDisable = true;
+        yield return null;
+        foreach (var anim in animators)
+        {
+            anim.SetTrigger("useTool");
+            //人物的面朝向
+            anim.SetFloat("InputX", mouseX);
+            anim.SetFloat("InputY", mouseY);
+        }
+        yield return new WaitForSeconds(0.45f);
         EventHandler.CallExecuteActionAfterAnimation(mouseWorldPos, itemDetails);
+        yield return new WaitForSeconds(0.25f);
+        //等待动画结束
+        useTool = false;
+        inputDisable = false;
     }
 
     private void OnAfterSceneLoadedEvent()
@@ -124,6 +168,8 @@ public class Player : MonoBehaviour
         foreach (var anim in animators)
         {
             anim.SetBool("isMoving", isMoving);
+            anim.SetFloat("mouseX", mouseX);
+            anim.SetFloat("mouseY", mouseY);
             if (isMoving)
             {
                 anim.SetFloat("InputX", inputX);

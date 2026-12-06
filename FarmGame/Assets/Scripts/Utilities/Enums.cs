@@ -43,7 +43,8 @@ public enum PartType
     None,
     Carry,
     Hoe,
-    Break
+    Break,
+    Water
 }
 
 public enum PartName
