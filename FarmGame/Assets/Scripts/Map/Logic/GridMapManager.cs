@@ -2,13 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 
 namespace MFarm.Map
 {
     public class GridMapManager : Singleton<GridMapManager>
     {
+        [Header("种地瓦片切换信息")]
+        public RuleTile digTile;
+        public RuleTile waterTile;
+        private Tilemap digTileMap;
+        private Tilemap waterTileMap;
+
         [Header("地图信息")]
         public List<MapData_SO> mapDataLists;
+
         //场景名字+坐标和对应的瓦片信息
         public Dictionary<string, TileDetails> tileDetailsDict = new Dictionary<string, TileDetails>();
 
@@ -19,7 +27,7 @@ namespace MFarm.Map
             EventHandler.ExecuteActionAfterAnimation += OnExecuteActionAfterAnimation;
             EventHandler.AfterSceneLoadedEvent += OnAfterSceneLoadedEvent;
         }
-        
+
         void OnDisable()
         {
             EventHandler.ExecuteActionAfterAnimation -= OnExecuteActionAfterAnimation;
@@ -37,6 +45,8 @@ namespace MFarm.Map
         private void OnAfterSceneLoadedEvent()
         {
             currentGrid = FindObjectOfType<Grid>();
+            digTileMap = GameObject.FindWithTag("Dig").GetComponent<Tilemap>();
+            waterTileMap = GameObject.FindWithTag("Water").GetComponent<Tilemap>();
         }
 
         /// <summary>
@@ -128,13 +138,48 @@ namespace MFarm.Map
 
             if (currentTile != null)
             {
+                //TODO:物品使用实际功能
                 switch (itemDetails.itemType)
                 {
                     case ItemType.Commodity:
                         EventHandler.CallDropItemEvent(itemDetails.itemId, mouseWorldPos);
                         break;
+                    case ItemType.HoeTool:
+                        SetDigGround(currentTile);
+                        currentTile.daysSinceDug = 0;
+                        currentTile.canDig = false;
+                        currentTile.canDropItem = false;
+                        //音效
+                        break;
+                    case ItemType.WaterTool:
+                        SetWaterGround(currentTile);
+                        currentTile.daysSinceWatered = 0;
+                        //音效
+                        break;
                 }
             }
+        }
+
+        /// <summary>
+        /// 显示挖坑瓦片
+        /// </summary>
+        /// <param name="tile"></param>
+        private void SetDigGround(TileDetails tile)
+        {
+            Vector3Int pos = new Vector3Int(tile.gridX, tile.gridY, 0);
+            if (digTileMap != null)
+                digTileMap.SetTile(pos, digTile);
+        }
+
+        /// <summary>
+        /// 显示浇水瓦片
+        /// </summary>
+        /// <param name="tile"></param>
+        private void SetWaterGround(TileDetails tile)
+        {
+            Vector3Int pos = new Vector3Int(tile.gridX, tile.gridY, 0);
+            if (waterTileMap != null)
+                waterTileMap.SetTile(pos, waterTile);
         }
     }
 }

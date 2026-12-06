@@ -902,6 +902,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae32d3c2c0501434e95ec90b7a44d53f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  digTile: {fileID: 11400000, guid: 6e5bb359c35455b4ca896634b1daf355, type: 2}
+  waterTile: {fileID: 11400000, guid: 6160b711c65c7864199235729ee58f6c, type: 2}
   mapDataLists:
   - {fileID: 11400000, guid: 57a7088375c79344195498aa04f077d2, type: 2}
 --- !u!4 &614969302

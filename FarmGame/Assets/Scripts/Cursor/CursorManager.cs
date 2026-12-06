@@ -168,10 +168,17 @@ public class CursorManager : MonoBehaviour
 
         if (currentTile != null)
         {
+            //TODO:补充所有物品类型的判断
             switch (currentItem.itemType)
             {
                 case ItemType.Commodity:
                     if (currentTile.canDropItem && currentItem.canDropped) SetCursorValid(); else SetCursorInvalid();
+                    break;
+                case ItemType.HoeTool:
+                    if (currentTile.canDig) SetCursorValid(); else SetCursorInvalid();
+                    break;
+                case ItemType.WaterTool:
+                    if (currentTile.daysSinceDug > -1 && currentTile.daysSinceWatered == -1) SetCursorValid(); else SetCursorInvalid();
                     break;
             }
         }
