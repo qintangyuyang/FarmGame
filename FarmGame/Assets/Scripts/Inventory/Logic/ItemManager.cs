@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Mfarm.Inventory;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,7 +10,16 @@ namespace MFarm.Inventory
     public class ItemManager : MonoBehaviour
     {
         public Item itemPrefab;
+        public Item boundItemPrefab;
         private Transform itemParent;
+
+        private Transform PlayerTransform
+        {
+            get
+            {
+                return FindObjectOfType<Player>().transform;
+            }
+        }
 
         //记录场景item
         private Dictionary<string, List<SceneItem>> sceneItemDict = new Dictionary<string, List<SceneItem>>();
@@ -51,11 +61,12 @@ namespace MFarm.Inventory
             item.itemID = ID;
         }
 
-        private void OnDropItemEvent(int ID, Vector3 pos)
+        private void OnDropItemEvent(int ID, Vector3 mousePos)
         {
-            //TODO:扔东西效果
-            var item = Instantiate(itemPrefab, pos, Quaternion.identity, itemParent);
+            var item = Instantiate(boundItemPrefab, PlayerTransform.position, Quaternion.identity, itemParent);
             item.itemID = ID;
+            var dir=(mousePos - PlayerTransform.position).normalized;
+            item.GetComponent<ItemBounce>().InitBounceItem(mousePos, dir);
         }
 
         /// <summary>

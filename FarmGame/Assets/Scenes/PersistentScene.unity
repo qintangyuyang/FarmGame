@@ -313,6 +313,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemPrefab: {fileID: 3558443998843908578, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
+  boundItemPrefab: {fileID: 2796086202931142, guid: 645d1ff5cea339b4da5e9ad186b61f1f, type: 3}
 --- !u!4 &298913651
 Transform:
   m_ObjectHideFlags: 0
