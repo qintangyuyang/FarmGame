@@ -173,6 +173,9 @@ namespace MFarm.Map
                 //TODO:物品使用实际功能
                 switch (itemDetails.itemType)
                 {
+                    case ItemType.Seed:
+                        EventHandler.CallPlantSeedEvent(itemDetails.itemId, currentTile);
+                        break;
                     case ItemType.Commodity:
                         EventHandler.CallDropItemEvent(itemDetails.itemId, mouseWorldPos);
                         break;

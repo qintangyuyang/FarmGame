@@ -82,4 +82,10 @@ public static class EventHandler
     {
         ExecuteActionAfterAnimation?.Invoke(mouseWorldPos, itemDetails);
     }
+
+    public static event Action<int, TileDetails> PlantSeedEvent;
+    public static void CallPlantSeedEvent(int ID,TileDetails tileDetails)
+    {
+        PlantSeedEvent?.Invoke(ID, tileDetails);
+    }
 }
