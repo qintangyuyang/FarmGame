@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Mfarm.Crop
+namespace Mfarm.CropPlant
 {
     public class CropManager : MonoBehaviour
     {

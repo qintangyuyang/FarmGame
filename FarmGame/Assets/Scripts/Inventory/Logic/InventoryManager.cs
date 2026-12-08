@@ -26,7 +26,7 @@ namespace MFarm.Inventory
             EventHandler.CallUpdataInventoryUI(InventoryLocation.Player, playerBag.itemList);
         }
 
-        private void OnDropItemEvent(int itemId, Vector3 vector)
+        private void OnDropItemEvent(int itemId, Vector3 vector,ItemType itemType)
         {
             RemoveItem(itemId, 1);
         }
