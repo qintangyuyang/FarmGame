@@ -919,6 +919,12 @@ MonoBehaviour:
   - partType: 1
     partName: 2
     animatorOverrideController: {fileID: 22100000, guid: 86ceac97616e3d6409fd5dcd97e60ea8, type: 2}
+  - partType: 4
+    partName: 2
+    animatorOverrideController: {fileID: 22100000, guid: 8e9f806668840754f85ce85bac8b1101, type: 2}
+  - partType: 5
+    partName: 2
+    animatorOverrideController: {fileID: 22100000, guid: f2ebb2c478e6475499049d8e71ebb527, type: 2}
   - partType: 0
     partName: 3
     animatorOverrideController: {fileID: 22100000, guid: 054ebb86cbccf0d488bfb4eba4e8cd13, type: 2}
@@ -926,17 +932,29 @@ MonoBehaviour:
     partName: 3
     animatorOverrideController: {fileID: 22100000, guid: 2ad1d6cafb9092d47a716ddd0f18e7c6, type: 2}
   - partType: 4
-    partName: 2
-    animatorOverrideController: {fileID: 22100000, guid: 8e9f806668840754f85ce85bac8b1101, type: 2}
-  - partType: 4
-    partName: 0
-    animatorOverrideController: {fileID: 22100000, guid: a078eb68dd1a3374a9a26eb0f703213b, type: 2}
+    partName: 3
+    animatorOverrideController: {fileID: 22100000, guid: 92434817ed83bf543962b6909e171a78, type: 2}
+  - partType: 0
+    partName: 1
+    animatorOverrideController: {fileID: 22100000, guid: 6b74c264b505bba498f7ea5b59dbcdb5, type: 2}
   - partType: 4
     partName: 1
     animatorOverrideController: {fileID: 22100000, guid: e944c0d14e3cf964dbec41fae81a59d7, type: 2}
+  - partType: 5
+    partName: 1
+    animatorOverrideController: {fileID: 22100000, guid: d7dbed727b1c3e14da0c71f512d326b1, type: 2}
+  - partType: 0
+    partName: 0
+    animatorOverrideController: {fileID: 22100000, guid: d351d3865eab67649a7d0ec2c7fd524c, type: 2}
   - partType: 4
+    partName: 0
+    animatorOverrideController: {fileID: 22100000, guid: a078eb68dd1a3374a9a26eb0f703213b, type: 2}
+  - partType: 5
+    partName: 0
+    animatorOverrideController: {fileID: 22100000, guid: b6de1cb241476fd4fa3443726cdfced2, type: 2}
+  - partType: 5
     partName: 3
-    animatorOverrideController: {fileID: 22100000, guid: 92434817ed83bf543962b6909e171a78, type: 2}
+    animatorOverrideController: {fileID: 22100000, guid: 054ebb86cbccf0d488bfb4eba4e8cd13, type: 2}
 --- !u!1 &614969300
 GameObject:
   m_ObjectHideFlags: 0

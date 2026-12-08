@@ -197,10 +197,33 @@ namespace MFarm.Map
                         currentTile.daysSinceWatered = 0;
                         //音效
                         break;
+                    case ItemType.CollectTool:
+                        Crop currentCrop = GetCropObject(mouseGridPos);
+                        //执行收割方法
+                        break;
                 }
 
                 UpdateTileDetails(currentTile);
             }
+        }
+
+        /// <summary>
+        /// 通过物理方法判断鼠标点击位置的农作物
+        /// </summary>
+        /// <param name="mousWorldPos"></param>
+        /// <returns></returns>
+        private Crop GetCropObject(Vector3 mousWorldPos)
+        {
+            Collider2D[] colliders = Physics2D.OverlapPointAll(mousWorldPos);
+
+            Crop currentCrop = null;
+
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                if (colliders[i].GetComponent<Crop>())
+                    currentCrop = colliders[i].GetComponent<Crop>();
+            }
+            return currentCrop;
         }
 
         /// <summary>

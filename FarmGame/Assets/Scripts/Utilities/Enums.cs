@@ -44,7 +44,8 @@ public enum PartType
     Carry,
     Hoe,
     Break,
-    Water
+    Water,
+    Collect,
 }
 
 public enum PartName

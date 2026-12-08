@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Mfarm.CropPlant
 {
-    public class CropManager : MonoBehaviour
+    public class CropManager : Singleton<CropManager>
     {
         public CropDataList_SO cropData;
 
@@ -86,6 +86,8 @@ namespace Mfarm.CropPlant
 
             GameObject cropInstance = Instantiate(cropPrefab, pos, Quaternion.identity, cropParent);
             cropInstance.GetComponentInChildren<SpriteRenderer>().sprite = cropSprite;
+
+            cropInstance.GetComponent<Crop>().cropDetails = cropDetails;
         }
 
         /// <summary>
@@ -93,7 +95,7 @@ namespace Mfarm.CropPlant
         /// </summary>
         /// <param name="Id">物品Id</param>
         /// <returns></returns>
-        private CropDetails GetCropDetails(int Id)
+        public CropDetails GetCropDetails(int Id)
         {
             return cropData.cropDetailsList.Find(v => v.seedItemID == Id);
         }

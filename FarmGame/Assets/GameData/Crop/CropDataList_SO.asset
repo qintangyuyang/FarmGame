@@ -16,11 +16,11 @@ MonoBehaviour:
   - seedItemID: 1002
     growthDays: 0100000002000000020000000300000003000000
     growthPrefabs:
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
     growthSprites:
     - {fileID: -2058122700, guid: bd1655396b777431e85369611fc36aed, type: 3}
     - {fileID: 1098745238, guid: bd1655396b777431e85369611fc36aed, type: 3}
@@ -43,11 +43,11 @@ MonoBehaviour:
   - seedItemID: 1003
     growthDays: 0100000002000000020000000300000003000000
     growthPrefabs:
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
     growthSprites:
     - {fileID: -605721469, guid: 87430ba1a26c4408191e4027950e7133, type: 3}
     - {fileID: -1805732352, guid: 87430ba1a26c4408191e4027950e7133, type: 3}
@@ -70,11 +70,11 @@ MonoBehaviour:
   - seedItemID: 1004
     growthDays: 0100000002000000020000000300000003000000
     growthPrefabs:
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
     growthSprites:
     - {fileID: -1489595994, guid: ba8cb7102384d418883ef909ed3befd5, type: 3}
     - {fileID: 718811943, guid: ba8cb7102384d418883ef909ed3befd5, type: 3}
@@ -97,11 +97,11 @@ MonoBehaviour:
   - seedItemID: 1005
     growthDays: 0100000002000000020000000300000003000000
     growthPrefabs:
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
-    - {fileID: 855786596382757776, guid: f53061cb85b2ebc4fb9898c2dca62f9d, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
     growthSprites:
     - {fileID: 335049101, guid: 24e3edf5cfa4d468fbdeed1f09a965a8, type: 3}
     - {fileID: -1150923953, guid: 24e3edf5cfa4d468fbdeed1f09a965a8, type: 3}
