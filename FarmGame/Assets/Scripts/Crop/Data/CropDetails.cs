@@ -49,4 +49,34 @@ public class CropDetails
     public bool hasAnimation;
     public bool hasParticalEffect;
     //TODO:其他
+
+    /// <summary>
+    /// 检测当前工具是否可用
+    /// </summary>
+    /// <param name="toolId">工具id</param>
+    /// <returns></returns>
+    public bool CheckToolAvailable(int toolId)
+    {
+        foreach (var tool in harvestToolItemId)
+        {
+            if (tool == toolId)
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// 获取工具需要使用的次数
+    /// </summary>
+    /// <param name="toolId">工具ID</param>
+    /// <returns></returns>
+    public int GetTotalRequireCount(int toolId)
+    {
+        for (int i = 0; i < harvestToolItemId.Length; i++)
+        {
+            if (harvestToolItemId[i] == toolId)
+                return requireActionCount[i];
+        }
+        return -1;
+    }
 }

@@ -88,4 +88,10 @@ public static class EventHandler
     {
         PlantSeedEvent?.Invoke(ID, tileDetails);
     }
+
+    public static event Action<int> HarvestAtPlayerPosition;
+    public static void CallHarvestAtPlayerPosition(int id)
+    {
+        HarvestAtPlayerPosition?.Invoke(id);
+    }
 }

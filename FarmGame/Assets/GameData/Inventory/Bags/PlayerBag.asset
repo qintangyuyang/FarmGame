@@ -25,8 +25,8 @@ MonoBehaviour:
     itemAmount: 8
   - itemID: 1017
     itemAmount: 1
-  - itemID: 0
-    itemAmount: 0
+  - itemID: 1006
+    itemAmount: 7
   - itemID: 0
     itemAmount: 0
   - itemID: 0

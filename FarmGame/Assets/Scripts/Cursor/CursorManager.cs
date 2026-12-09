@@ -189,7 +189,8 @@ public class CursorManager : MonoBehaviour
                 case ItemType.CollectTool:
                     if (currentCrop != null)
                     {
-                        if (currentTile.growthDays >= currentCrop.TotalGrowthDays) SetCursorValid(); else SetCursorInvalid();
+                        if (currentCrop.CheckToolAvailable(currentItem.itemId))
+                            if (currentTile.growthDays >= currentCrop.TotalGrowthDays) SetCursorValid(); else SetCursorInvalid();
                     }
                     else
                     {

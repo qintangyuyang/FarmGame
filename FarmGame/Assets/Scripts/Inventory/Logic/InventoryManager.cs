@@ -14,11 +14,24 @@ namespace MFarm.Inventory
         void OnEnable()
         {
             EventHandler.DropItemEvent += OnDropItemEvent;
+            EventHandler.HarvestAtPlayerPosition += OnHarvestAtPlayerPosition;
         }
 
         void Ondisabled()
         {
             EventHandler.DropItemEvent -= OnDropItemEvent;
+            EventHandler.HarvestAtPlayerPosition -= OnHarvestAtPlayerPosition;
+        }
+
+        private void OnHarvestAtPlayerPosition(int id)
+        {
+            //是否已经有了这个物品
+            var index = GetItemIndexInBag(id);
+
+            AddItemAtIndex(id, index, 1);
+
+            //更新UI
+            EventHandler.CallUpdataInventoryUI(InventoryLocation.Player, playerBag.itemList);
         }
 
         void Start()

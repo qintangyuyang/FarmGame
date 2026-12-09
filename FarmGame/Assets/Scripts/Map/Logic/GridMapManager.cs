@@ -200,6 +200,7 @@ namespace MFarm.Map
                     case ItemType.CollectTool:
                         Crop currentCrop = GetCropObject(mouseGridPos);
                         //执行收割方法
+                        currentCrop.ProcessToolAction(itemDetails);
                         break;
                 }
 
