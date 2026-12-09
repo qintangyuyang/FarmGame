@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8569988001071794267}
   - component: {fileID: 2997011713605091000}
   - component: {fileID: 5964219406302584736}
+  - component: {fileID: 7549218803143351818}
   m_Layer: 0
   m_Name: Tree01_Top
   m_TagString: Untagged
@@ -97,6 +98,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f7d2eba0bf82a942a08578ed49a98ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!95 &7549218803143351818
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160679510716106643}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0304072baef104c428984ad77dd8742e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3871179960245915326
 GameObject:
   m_ObjectHideFlags: 0
@@ -108,8 +130,9 @@ GameObject:
   - component: {fileID: 5582870719676393797}
   - component: {fileID: 7347033121797562828}
   - component: {fileID: 3322205497588267851}
+  - component: {fileID: -2219162531313761421}
   m_Layer: 0
-  m_Name: Tree01
+  m_Name: CropTree01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -189,6 +212,36 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.886322, y: 6.4871106}
   m_EdgeRadius: 0
+--- !u!114 &-2219162531313761421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3871179960245915326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f306089b697372c458111d06e4f4c3c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cropDetails:
+    seedItemID: 0
+    growthDays: 
+    growthPrefabs: []
+    growthSprites: []
+    seasons: 
+    harvestToolItemId: 
+    requireActionCount: 
+    transferItemId: 0
+    producedItemId: 
+    producedMinAmount: 
+    producedMaxAmount: 
+    spawnRadius: {x: 0, y: 0}
+    daysToRegrow: 0
+    regrowTimes: 0
+    generateAtPlayerPosition: 0
+    hasAnimation: 0
+    hasParticalEffect: 0
 --- !u!1 &6239741913340876832
 GameObject:
   m_ObjectHideFlags: 0

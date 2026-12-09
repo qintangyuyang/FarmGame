@@ -27,12 +27,12 @@ MonoBehaviour:
     itemAmount: 1
   - itemID: 1006
     itemAmount: 11
-  - itemID: 0
-    itemAmount: 0
-  - itemID: 0
-    itemAmount: 0
-  - itemID: 0
-    itemAmount: 0
+  - itemID: 1018
+    itemAmount: 6
+  - itemID: 1020
+    itemAmount: 9
+  - itemID: 1001
+    itemAmount: 1
   - itemID: 0
     itemAmount: 0
   - itemID: 0

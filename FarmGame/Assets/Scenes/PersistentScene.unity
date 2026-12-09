@@ -955,6 +955,9 @@ MonoBehaviour:
   - partType: 5
     partName: 3
     animatorOverrideController: {fileID: 22100000, guid: 054ebb86cbccf0d488bfb4eba4e8cd13, type: 2}
+  - partType: 6
+    partName: 3
+    animatorOverrideController: {fileID: 22100000, guid: 4311cb14f5f951f4686aff452bdd2064, type: 2}
 --- !u!1 &614969300
 GameObject:
   m_ObjectHideFlags: 0

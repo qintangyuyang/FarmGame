@@ -121,3 +121,57 @@ MonoBehaviour:
     generateAtPlayerPosition: 1
     hasAnimation: 0
     hasParticalEffect: 0
+  - seedItemID: 1018
+    growthDays: 0200000003000000030000000400000005000000
+    growthPrefabs:
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 3871179960245915326, guid: b136ccf54ab1b7644b24a2470b0fab93, type: 3}
+    growthSprites:
+    - {fileID: 21300000, guid: 3979be82862ab4b42be8e0b3222694bc, type: 3}
+    - {fileID: 21300000, guid: b344f2cee7ac54d7ab52e493a1bb4ee7, type: 3}
+    - {fileID: 21300000, guid: c54002cd9727a43329d7f75c50778b57, type: 3}
+    - {fileID: 21300000, guid: 4590cd3fefdd74b22ae749a122189ece, type: 3}
+    - {fileID: 21300000, guid: e12c6f18fb50544fea7f5245a9a2aeff, type: 3}
+    seasons: 0000000001000000
+    harvestToolItemId: e9030000
+    requireActionCount: 05000000
+    transferItemId: 1019
+    producedItemId: fa030000ef030000
+    producedMinAmount: 0100000002000000
+    producedMaxAmount: 0300000005000000
+    spawnRadius: {x: 0, y: 0}
+    daysToRegrow: 0
+    regrowTimes: 0
+    generateAtPlayerPosition: 0
+    hasAnimation: 1
+    hasParticalEffect: 0
+  - seedItemID: 1020
+    growthDays: 0200000003000000030000000400000005000000
+    growthPrefabs:
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
+    - {fileID: 188286308622001966, guid: d4927325fb62a9b468ab6c907d57d3d5, type: 3}
+    growthSprites:
+    - {fileID: 21300000, guid: 83539708444bc497b8d9f5bba223cc6f, type: 3}
+    - {fileID: 21300000, guid: 309497be57b084f4da5b2c165ddceca7, type: 3}
+    - {fileID: 21300000, guid: 41bef8696d59f440aa1befb8b23dee5e, type: 3}
+    - {fileID: 21300000, guid: 0a4318b810b0f467fab50a11f472c746, type: 3}
+    - {fileID: 21300000, guid: a21492e2d90cf4f038c4b9ae2600c5ff, type: 3}
+    seasons: 0000000001000000
+    harvestToolItemId: e9030000
+    requireActionCount: 05000000
+    transferItemId: 1021
+    producedItemId: fc030000fe030000
+    producedMinAmount: 0100000002000000
+    producedMaxAmount: 0300000005000000
+    spawnRadius: {x: 0, y: 0}
+    daysToRegrow: 0
+    regrowTimes: 0
+    generateAtPlayerPosition: 0
+    hasAnimation: 1
+    hasParticalEffect: 0
