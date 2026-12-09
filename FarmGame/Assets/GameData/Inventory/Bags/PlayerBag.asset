@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: PlayerBag
   m_EditorClassIdentifier: 
   itemList:
-  - itemID: 1005
-    itemAmount: 1
+  - itemID: 1010
+    itemAmount: 10
   - itemID: 1007
     itemAmount: 1
   - itemID: 1014
     itemAmount: 1
   - itemID: 1016
     itemAmount: 1
-  - itemID: 1002
-    itemAmount: 8
+  - itemID: 1005
+    itemAmount: 4
   - itemID: 1017
     itemAmount: 1
   - itemID: 1006
-    itemAmount: 7
+    itemAmount: 11
   - itemID: 0
     itemAmount: 0
   - itemID: 0

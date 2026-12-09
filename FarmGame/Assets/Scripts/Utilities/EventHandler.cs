@@ -94,4 +94,10 @@ public static class EventHandler
     {
         HarvestAtPlayerPosition?.Invoke(id);
     }
+
+    public static event Action RefreshCurrentMap;
+    public static void CallRefreshCurrentMap()
+    {
+        RefreshCurrentMap?.Invoke();
+    }
 }

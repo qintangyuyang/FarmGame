@@ -95,7 +95,7 @@ MonoBehaviour:
     hasAnimation: 0
     hasParticalEffect: 0
   - seedItemID: 1005
-    growthDays: 0100000002000000020000000300000003000000
+    growthDays: 0200000003000000030000000400000005000000
     growthPrefabs:
     - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
     - {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
@@ -116,8 +116,8 @@ MonoBehaviour:
     producedMinAmount: 01000000
     producedMaxAmount: 03000000
     spawnRadius: {x: 0, y: 0}
-    daysToRegrow: 0
-    regrowTimes: 0
+    daysToRegrow: 9
+    regrowTimes: 2
     generateAtPlayerPosition: 1
     hasAnimation: 0
     hasParticalEffect: 0
