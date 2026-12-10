@@ -171,6 +171,7 @@ public class CursorManager : MonoBehaviour
         if (currentTile != null)
         {
             CropDetails currentCrop = CropManager.Instance.GetCropDetails(currentTile.seedItemID);
+            Crop crop = GridMapManager.Instance.GetCropObject(mouseGridPos);
             //TODO:补充所有物品类型的判断
             switch (currentItem.itemType)
             {
@@ -187,6 +188,11 @@ public class CursorManager : MonoBehaviour
                     if (currentTile.daysSinceDug > -1 && currentTile.daysSinceWatered == -1) SetCursorValid(); else SetCursorInvalid();
                     break;
                 case ItemType.ChopTool:
+                    if (crop != null)
+                    {
+                        if (crop.CanHavter && crop.cropDetails.CheckToolAvailable(currentItem.itemId)) SetCursorValid(); else SetCursorInvalid();
+                    }
+                    break;
                 case ItemType.CollectTool:
                     if (currentCrop != null)
                     {

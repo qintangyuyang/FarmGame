@@ -177,6 +177,7 @@ namespace MFarm.Map
 
             if (currentTile != null)
             {
+                Crop currentCrop = GetCropObject(mouseGridPos);
                 //TODO:物品使用实际功能
                 switch (itemDetails.itemType)
                 {
@@ -200,8 +201,11 @@ namespace MFarm.Map
                         //音效
                         break;
                     case ItemType.ChopTool:
+                        //执行收割方法
+                        currentCrop.ProcessToolAction(itemDetails, currentCrop.tileDetails);
+                        break;
                     case ItemType.CollectTool:
-                        Crop currentCrop = GetCropObject(mouseGridPos);
+                        //Crop currentCrop = GetCropObject(mouseGridPos);
                         //执行收割方法
                         currentCrop.ProcessToolAction(itemDetails, currentTile);
                         break;
@@ -216,7 +220,7 @@ namespace MFarm.Map
         /// </summary>
         /// <param name="mousWorldPos"></param>
         /// <returns></returns>
-        private Crop GetCropObject(Vector3 mousWorldPos)
+        public Crop GetCropObject(Vector3 mousWorldPos)
         {
             Collider2D[] colliders = Physics2D.OverlapPointAll(mousWorldPos);
 
