@@ -51,6 +51,9 @@ public class Player : MonoBehaviour
 
     private void OnMouseClickEvent(Vector3 mouseWorldPos, ItemDetails itemDetails)
     {
+        //没有选中物品时直接忽略，避免 itemDetails.itemType 空引用
+        if (itemDetails == null) return;
+
         //TODO:执行动画
         if (itemDetails.itemType != ItemType.Seed && itemDetails.itemType != ItemType.Commodity && itemDetails.itemType != ItemType.Furniture)
         {
@@ -78,20 +81,29 @@ public class Player : MonoBehaviour
     {
         useTool = true;
         inputDisable = true;
-        yield return null;
-        foreach (var anim in animators)
+        try
         {
-            anim.SetTrigger("useTool");
-            //人物的面朝向
-            anim.SetFloat("InputX", mouseX);
-            anim.SetFloat("InputY", mouseY);
+            yield return null;
+            foreach (var anim in animators)
+            {
+                anim.SetTrigger("useTool");
+                //人物的面朝向
+                anim.SetFloat("InputX", mouseX);
+                anim.SetFloat("InputY", mouseY);
+                //Use Tool 混合树用的是 mouseX / mouseY，这里同步设置，避免朝向取到旧值
+                anim.SetFloat("mouseX", mouseX);
+                anim.SetFloat("mouseY", mouseY);
+            }
+            yield return new WaitForSeconds(0.45f);
+            EventHandler.CallExecuteActionAfterAnimation(mouseWorldPos, itemDetails);
+            yield return new WaitForSeconds(0.25f);
         }
-        yield return new WaitForSeconds(0.45f);
-        EventHandler.CallExecuteActionAfterAnimation(mouseWorldPos, itemDetails);
-        yield return new WaitForSeconds(0.25f);
-        //等待动画结束
-        useTool = false;
-        inputDisable = false;
+        finally
+        {
+            //不管动作逻辑是否抛异常，都必须恢复状态，否则 inputDisable 会永久为 true，人物再也动不了
+            useTool = false;
+            inputDisable = false;
+        }
     }
 
     private void OnAfterSceneLoadedEvent()

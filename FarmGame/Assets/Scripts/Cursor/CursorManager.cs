@@ -153,12 +153,20 @@ public class CursorManager : MonoBehaviour
 
     private void CheckCursorValid()
     {
+        //场景切换后引用可能失效，这里兜底重新获取，避免每帧 NullReferenceException
+        if (mainCamera == null) mainCamera = Camera.main;
+        if (currentGrid == null) currentGrid = FindObjectOfType<Grid>();
+        if (mainCamera == null || currentGrid == null || currentItem == null) return;
+
+        var player = FindObjectOfType<Player>();
+        if (player == null) return;
+
         mouseWorldPos = mainCamera.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, -mainCamera.transform.position.z));
         mouseGridPos = currentGrid.WorldToCell(mouseWorldPos);
 
         //Debug.Log("鼠标世界坐标: " + mouseWorldPos + " 鼠标网格坐标: " + mouseGridPos);
 
-        var playerGridPos = currentGrid.WorldToCell(PlayerTransform.position);
+        var playerGridPos = currentGrid.WorldToCell(player.transform.position);
         //判断在使用范围内
         if (Mathf.Abs(mouseGridPos.x - playerGridPos.x) > currentItem.itemUseRadius || Mathf.Abs(mouseGridPos.y - playerGridPos.y) > currentItem.itemUseRadius)
         {
@@ -171,7 +179,8 @@ public class CursorManager : MonoBehaviour
         if (currentTile != null)
         {
             CropDetails currentCrop = CropManager.Instance.GetCropDetails(currentTile.seedItemID);
-            Crop crop = GridMapManager.Instance.GetCropObject(mouseGridPos);
+            //注意：GetCropObject 内部是 Physics2D.OverlapPointAll，必须传世界坐标
+            Crop crop = GridMapManager.Instance.GetCropObject(mouseWorldPos);
             //TODO:补充所有物品类型的判断
             switch (currentItem.itemType)
             {
@@ -188,23 +197,24 @@ public class CursorManager : MonoBehaviour
                     if (currentTile.daysSinceDug > -1 && currentTile.daysSinceWatered == -1) SetCursorValid(); else SetCursorInvalid();
                     break;
                 case ItemType.ChopTool:
-                    if (crop != null)
-                    {
-                        if (crop.CanHavter && crop.cropDetails.CheckToolAvailable(currentItem.itemId)) SetCursorValid(); else SetCursorInvalid();
-                    }
+                    //原本 crop 为 null 时什么都不做，会让 cursorPositionValid 保留上一帧的值，导致点击被错误放行
+                    if (crop != null && crop.cropDetails != null && crop.tileDetails != null
+                        && crop.CanHavter && crop.cropDetails.CheckToolAvailable(currentItem.itemId))
+                        SetCursorValid();
+                    else
+                        SetCursorInvalid();
                     break;
                 case ItemType.CollectTool:
-                    if (currentCrop != null)
-                    {
-                        if (currentCrop.CheckToolAvailable(currentItem.itemId))
-                            if (currentTile.growthDays >= currentCrop.TotalGrowthDays) SetCursorValid(); else SetCursorInvalid();
-                    }
+                    if (currentCrop != null && currentCrop.CheckToolAvailable(currentItem.itemId)
+                        && currentTile.growthDays >= currentCrop.TotalGrowthDays)
+                        SetCursorValid();
                     else
-                    {
                         SetCursorInvalid();
-                    }
                     break;
-
+                default:
+                    //未实现的物品类型统一标记为不可用，避免状态残留
+                    SetCursorInvalid();
+                    break;
             }
         }
         else

@@ -51,8 +51,13 @@ namespace MFarm.Map
         private void OnAfterSceneLoadedEvent()
         {
             currentGrid = FindObjectOfType<Grid>();
-            digTileMap = GameObject.FindWithTag("Dig").GetComponent<Tilemap>();
-            waterTileMap = GameObject.FindWithTag("Water").GetComponent<Tilemap>();
+
+            //场景可能没有对应 Tag 的 Tilemap（例如室内场景），这里做空保护
+            GameObject digObj = GameObject.FindWithTag("Dig");
+            digTileMap = digObj != null ? digObj.GetComponent<Tilemap>() : null;
+
+            GameObject waterObj = GameObject.FindWithTag("Water");
+            waterTileMap = waterObj != null ? waterObj.GetComponent<Tilemap>() : null;
 
             //DisplayMap(SceneManager.GetActiveScene().name);
             RefreshMap();
@@ -172,12 +177,16 @@ namespace MFarm.Map
         /// <param name="itemDetails">物品信息</param>
         private void OnExecuteActionAfterAnimation(Vector3 mouseWorldPos, ItemDetails itemDetails)
         {
+            if (currentGrid == null) currentGrid = FindObjectOfType<Grid>();
+            if (currentGrid == null || itemDetails == null) return;
+
             var mouseGridPos = currentGrid.WorldToCell(mouseWorldPos);
             var currentTile = GetTileDetailsOnMousePosition(mouseGridPos);
 
             if (currentTile != null)
             {
-                Crop currentCrop = GetCropObject(mouseGridPos);
+                //注意：GetCropObject 内部用的是 Physics2D.OverlapPointAll，必须传世界坐标，不能传格子坐标
+                Crop currentCrop = GetCropObject(mouseWorldPos);
                 //TODO:物品使用实际功能
                 switch (itemDetails.itemType)
                 {
@@ -201,13 +210,14 @@ namespace MFarm.Map
                         //音效
                         break;
                     case ItemType.ChopTool:
-                        //执行收割方法
-                        currentCrop.ProcessToolAction(itemDetails, currentCrop.tileDetails);
+                        //执行收割方法，只有点中作物时才处理
+                        if (currentCrop != null)
+                            currentCrop.ProcessToolAction(itemDetails, currentTile);
                         break;
                     case ItemType.CollectTool:
-                        //Crop currentCrop = GetCropObject(mouseGridPos);
-                        //执行收割方法
-                        currentCrop.ProcessToolAction(itemDetails, currentTile);
+                        //执行收割方法，只有点中作物时才处理
+                        if (currentCrop != null)
+                            currentCrop.ProcessToolAction(itemDetails, currentTile);
                         break;
                 }
 

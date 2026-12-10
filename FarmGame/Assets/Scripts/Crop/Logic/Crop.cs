@@ -7,7 +7,8 @@ public class Crop : MonoBehaviour
     public CropDetails cropDetails;
     public TileDetails tileDetails;
     private int harvestActionCount;
-    public bool CanHavter => tileDetails.growthDays >= cropDetails.TotalGrowthDays;
+    public bool CanHavter => tileDetails != null && cropDetails != null
+                             && tileDetails.growthDays >= cropDetails.TotalGrowthDays;
 
     private Animator anim;
 
@@ -15,7 +16,11 @@ public class Crop : MonoBehaviour
 
     public void ProcessToolAction(ItemDetails tool, TileDetails tile)
     {
-        tileDetails = tile;
+        //防御：工具或作物配置缺失时直接返回，避免空引用中断调用方协程
+        if (tool == null || cropDetails == null) return;
+
+        if (tile != null)
+            tileDetails = tile;
 
         //工具使用次数
         int requireActionCount = cropDetails.GetTotalRequireCount(tool.itemId);
@@ -29,9 +34,10 @@ public class Crop : MonoBehaviour
             harvestActionCount++;
 
             //判断是否有动画 树木
-            if (anim != null && cropDetails.hasAnimation)
+            var player = FindObjectOfType<Player>();
+            if (anim != null && cropDetails.hasAnimation && player != null)
             {
-                if (PlayerTransform.position.x < transform.position.x)
+                if (player.transform.position.x < transform.position.x)
                     anim.SetTrigger("RotateRight");
                 else
                     anim.SetTrigger("RotateLeft");
@@ -75,10 +81,8 @@ public class Crop : MonoBehaviour
             {
                 if (cropDetails.generateAtPlayerPosition)
                     EventHandler.CallHarvestAtPlayerPosition(cropDetails.producedItemId[i]);
-                else    //世界地图上生成物品
-                {
-
-                }
+                else    //世界地图上生成物品（树木等）
+                    EventHandler.CallInstantiateItemInScene(cropDetails.producedItemId[i], transform.position);
             }
         }
 
@@ -101,8 +105,9 @@ public class Crop : MonoBehaviour
                 //收割植物后地还原
                 //tileDetails.daysSinceDug = -1;
             }
-
-            Destroy(gameObject);
         }
+
+        //无论瓦片信息是否存在，作物本体都要移除，避免砍完还立在那里
+        Destroy(gameObject);
     }
 }

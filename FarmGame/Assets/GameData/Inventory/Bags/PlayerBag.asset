@@ -28,9 +28,9 @@ MonoBehaviour:
   - itemID: 1006
     itemAmount: 11
   - itemID: 1018
-    itemAmount: 6
+    itemAmount: 8
   - itemID: 1020
-    itemAmount: 9
+    itemAmount: 8
   - itemID: 1001
     itemAmount: 1
   - itemID: 0
