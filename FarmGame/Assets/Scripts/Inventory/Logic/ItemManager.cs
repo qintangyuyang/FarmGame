@@ -57,8 +57,9 @@ namespace MFarm.Inventory
         /// <param name="pos"></param>
         private void OnInstantiateInScene(int ID, Vector3 pos)
         {
-            var item = Instantiate(itemPrefab, pos, Quaternion.identity, itemParent);
+            var item = Instantiate(boundItemPrefab, pos, Quaternion.identity, itemParent);
             item.itemID = ID;
+            item.GetComponent<ItemBounce>().InitBounceItem(pos, Vector3.up);
         }
 
         private void OnDropItemEvent(int ID, Vector3 mousePos,ItemType itemType)
