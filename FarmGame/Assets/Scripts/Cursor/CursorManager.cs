@@ -196,6 +196,7 @@ public class CursorManager : MonoBehaviour
                 case ItemType.WaterTool:
                     if (currentTile.daysSinceDug > -1 && currentTile.daysSinceWatered == -1) SetCursorValid(); else SetCursorInvalid();
                     break;
+                case ItemType.BreakTool:
                 case ItemType.ChopTool:
                     //原本 crop 为 null 时什么都不做，会让 cursorPositionValid 保留上一帧的值，导致点击被错误放行
                     if (crop != null && crop.cropDetails != null && crop.tileDetails != null

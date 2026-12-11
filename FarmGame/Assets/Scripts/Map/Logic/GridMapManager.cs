@@ -21,6 +21,8 @@ namespace MFarm.Map
 
         //场景名字+坐标和对应的瓦片信息
         public Dictionary<string, TileDetails> tileDetailsDict = new Dictionary<string, TileDetails>();
+        //场景是否第一次加载
+        private Dictionary<string, bool> firstLoadDic = new Dictionary<string, bool>();
 
         private Grid currentGrid;
 
@@ -44,6 +46,7 @@ namespace MFarm.Map
         {
             foreach (var mapData in mapDataLists)
             {
+                firstLoadDic.Add(mapData.sceneName, true);
                 InitTileDetailesDict(mapData);
             }
         }
@@ -59,7 +62,12 @@ namespace MFarm.Map
             GameObject waterObj = GameObject.FindWithTag("Water");
             waterTileMap = waterObj != null ? waterObj.GetComponent<Tilemap>() : null;
 
-            //DisplayMap(SceneManager.GetActiveScene().name);
+            if (firstLoadDic[SceneManager.GetActiveScene().name])
+            {
+                //预先生成农作物
+                EventHandler.CallGenerateCropEvent();
+                firstLoadDic[SceneManager.GetActiveScene().name] = false;
+            }
             RefreshMap();
         }
 
@@ -209,6 +217,7 @@ namespace MFarm.Map
                         currentTile.daysSinceWatered = 0;
                         //音效
                         break;
+                    case ItemType.BreakTool:
                     case ItemType.ChopTool:
                         //执行收割方法，只有点中作物时才处理
                         //注意：要用作物自己所在的格子取瓦片信息，不能用鼠标点击的格子
@@ -274,12 +283,16 @@ namespace MFarm.Map
         /// 更新瓦片信息
         /// </summary>
         /// <param name="tileDetails"></param>
-        private void UpdateTileDetails(TileDetails tileDetails)
+        public void UpdateTileDetails(TileDetails tileDetails)
         {
             string key = tileDetails.gridX + "x" + tileDetails.gridY + "y" + SceneManager.GetActiveScene().name;
             if (tileDetailsDict.ContainsKey(key))
             {
                 tileDetailsDict[key] = tileDetails;
+            }
+            else
+            {
+                tileDetailsDict.Add(key, tileDetails);
             }
         }
 

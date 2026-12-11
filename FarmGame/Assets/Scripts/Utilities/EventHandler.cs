@@ -102,8 +102,14 @@ public static class EventHandler
     }
 
     public static event Action<ParticaleEffectType, Vector3> ParticleEffectEvent;
-    public static void CallParticleEffectEvent(ParticaleEffectType effectType,Vector3 pos)
+    public static void CallParticleEffectEvent(ParticaleEffectType effectType, Vector3 pos)
     {
         ParticleEffectEvent?.Invoke(effectType, pos);
+    }
+
+    public static event Action GenerateCropEvent;
+    public static void CallGenerateCropEvent()
+    {
+        GenerateCropEvent?.Invoke();
     }
 }

@@ -958,6 +958,9 @@ MonoBehaviour:
   - partType: 6
     partName: 3
     animatorOverrideController: {fileID: 22100000, guid: 4311cb14f5f951f4686aff452bdd2064, type: 2}
+  - partType: 3
+    partName: 3
+    animatorOverrideController: {fileID: 22100000, guid: 807971fd8e6a0a343ad2880fcc3eea29, type: 2}
 --- !u!1 &614969300
 GameObject:
   m_ObjectHideFlags: 0
@@ -991,6 +994,7 @@ MonoBehaviour:
   waterTile: {fileID: 11400000, guid: 6160b711c65c7864199235729ee58f6c, type: 2}
   mapDataLists:
   - {fileID: 11400000, guid: 57a7088375c79344195498aa04f077d2, type: 2}
+  - {fileID: 11400000, guid: 322a5e0bbb0f9474b999efd5d40a2544, type: 2}
 --- !u!4 &614969302
 Transform:
   m_ObjectHideFlags: 0
