@@ -49,6 +49,7 @@ public class CropDetails
     public bool hasAnimation;
     public bool hasParticalEffect;
     //TODO:其他
+    public ParticaleEffectType effectType;
 
     /// <summary>
     /// 检测当前工具是否可用
