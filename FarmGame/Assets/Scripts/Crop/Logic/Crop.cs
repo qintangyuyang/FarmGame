@@ -19,7 +19,9 @@ public class Crop : MonoBehaviour
         //防御：工具或作物配置缺失时直接返回，避免空引用中断调用方协程
         if (tool == null || cropDetails == null) return;
 
-        if (tile != null)
+        //只有这个格子确实属于这棵作物时才更新引用，
+        //避免被"鼠标点击格"（可能是树冠伸到的相邻空格）覆盖掉自己的瓦片数据
+        if (tile != null && (tileDetails == null || tile.seedItemID == cropDetails.seedItemID))
             tileDetails = tile;
 
         //工具使用次数

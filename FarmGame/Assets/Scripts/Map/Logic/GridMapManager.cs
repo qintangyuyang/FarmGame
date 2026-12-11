@@ -211,13 +211,17 @@ namespace MFarm.Map
                         break;
                     case ItemType.ChopTool:
                         //执行收割方法，只有点中作物时才处理
+                        //注意：要用作物自己所在的格子取瓦片信息，不能用鼠标点击的格子
+                        //（树冠会伸到相邻格，用点击格会把作物自己的 tileDetails 覆盖成空地数据）
                         if (currentCrop != null)
-                            currentCrop.ProcessToolAction(itemDetails, currentTile);
+                            currentCrop.ProcessToolAction(itemDetails,
+                                GetTileDetailsOnMousePosition(currentGrid.WorldToCell(currentCrop.transform.position)));
                         break;
                     case ItemType.CollectTool:
                         //执行收割方法，只有点中作物时才处理
                         if (currentCrop != null)
-                            currentCrop.ProcessToolAction(itemDetails, currentTile);
+                            currentCrop.ProcessToolAction(itemDetails,
+                                GetTileDetailsOnMousePosition(currentGrid.WorldToCell(currentCrop.transform.position)));
                         break;
                 }
 
