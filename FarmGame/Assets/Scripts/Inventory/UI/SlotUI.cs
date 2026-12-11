@@ -23,7 +23,7 @@ namespace MFarm.Inventory
         public ItemDetails itemDetails;
         public int itemAmount;
 
-        private InventoryUI inventoryUI
+        public InventoryUI inventoryUI
         {
             get
             {
