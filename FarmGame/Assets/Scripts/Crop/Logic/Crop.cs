@@ -43,6 +43,8 @@ public class Crop : MonoBehaviour
                     anim.SetTrigger("RotateLeft");
             }
             //播放粒子动画
+            if (cropDetails.hasParticalEffect)
+                EventHandler.CallParticleEffectEvent(cropDetails.effectType, cropDetails.effectPos + transform.position);
             //播放声音
         }
 

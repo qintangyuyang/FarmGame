@@ -50,6 +50,7 @@ public class CropDetails
     public bool hasParticalEffect;
     //TODO:其他
     public ParticaleEffectType effectType;
+    public Vector3 effectPos;
 
     /// <summary>
     /// 检测当前工具是否可用
