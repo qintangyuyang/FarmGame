@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 66157467307596921}
   - component: {fileID: 7328488295218768222}
   - component: {fileID: -2371381344421185272}
-  - component: {fileID: 5236879794646184516}
   m_Layer: 0
   m_Name: CropTree02
   m_TagString: Untagged
@@ -138,20 +137,6 @@ MonoBehaviour:
     seedItemID: -1
     growthDays: -1
     daysSinceLastHarvest: -1
---- !u!114 &5236879794646184516
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 188286308622001966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21bbab3faadd32e47a272e21173e9f92, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  seedItemID: 1020
-  growthDays: 20
 --- !u!1 &1280605358678075124
 GameObject:
   m_ObjectHideFlags: 0

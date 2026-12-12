@@ -80,9 +80,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1145450390780546571}
     - targetCorrespondingSourceObject: {fileID: 5348552196400858127, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8889919709368416453}
@@ -137,22 +134,3 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.2177582, y: 0.4653263}
   m_EdgeRadius: 0
---- !u!1 &9041210720069421896 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6552164359840903081, guid: 1a9a033f0d1c69c41bc56c3ddffbf5f8, type: 3}
-  m_PrefabInstance: {fileID: 2852225497394029793}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1145450390780546571
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9041210720069421896}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21bbab3faadd32e47a272e21173e9f92, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  seedItemID: 1023
-  growthDays: 0
