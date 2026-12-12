@@ -51,6 +51,8 @@ public class PoolManager : MonoBehaviour
         {
             ParticaleEffectType.LeavesFalling01 => poolEffectList[0],
             ParticaleEffectType.LeavesFalling02 => poolEffectList[1],
+            ParticaleEffectType.Rock => poolEffectList[2],
+            ParticaleEffectType.ReapableScenery => poolEffectList[3],
             _ => null
         };
 
@@ -60,7 +62,7 @@ public class PoolManager : MonoBehaviour
         StartCoroutine(ReleaseRoutine(objPool, obj));
     }
 
-    private IEnumerator ReleaseRoutine(ObjectPool<GameObject> pool,GameObject obj)
+    private IEnumerator ReleaseRoutine(ObjectPool<GameObject> pool, GameObject obj)
     {
         yield return new WaitForSeconds(1.5f);
         pool.Release(obj);

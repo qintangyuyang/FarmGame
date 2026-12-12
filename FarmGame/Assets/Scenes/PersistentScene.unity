@@ -1649,6 +1649,8 @@ MonoBehaviour:
   poolPrefabs:
   - {fileID: 3442986816241082407, guid: d63a82ab9a254d74f902dd8d3da6ca2f, type: 3}
   - {fileID: 4957979213901880992, guid: 7103af12df5f27e47b8a6ce7d845c744, type: 3}
+  - {fileID: 5048167330555615783, guid: 993fa6bcd2e15144b8e2277897ad25be, type: 3}
+  - {fileID: 5048167330555615783, guid: 76eed7ee170e9e847bfb30b6cfe4c4e4, type: 3}
 --- !u!4 &2043010568
 Transform:
   m_ObjectHideFlags: 0
