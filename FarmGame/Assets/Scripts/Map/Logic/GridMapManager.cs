@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Mfarm.CropPlant;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
@@ -25,6 +26,8 @@ namespace MFarm.Map
         private Dictionary<string, bool> firstLoadDic = new Dictionary<string, bool>();
 
         private Grid currentGrid;
+
+        private List<ReapItem> itemsInRadius;
 
         void OnEnable()
         {
@@ -232,6 +235,20 @@ namespace MFarm.Map
                             currentCrop.ProcessToolAction(itemDetails,
                                 GetTileDetailsOnMousePosition(currentGrid.WorldToCell(currentCrop.transform.position)));
                         break;
+                    case ItemType.ReapTool:
+                        var reapCount = 0;
+                        for (int i = 0; i < itemsInRadius.Count; i++)
+                        {
+                            EventHandler.CallParticleEffectEvent(ParticaleEffectType.ReapableScenery, itemsInRadius[i].transform.position + Vector3.up);
+                            itemsInRadius[i].SpawnHarvestItems();
+                            Destroy(itemsInRadius[i].gameObject);
+                            reapCount++;
+                            if (reapCount >= Settings.reapAmount)
+                            {
+                                break;
+                            }
+                        }
+                        break;
                 }
 
                 UpdateTileDetails(currentTile);
@@ -255,6 +272,36 @@ namespace MFarm.Map
                     currentCrop = colliders[i].GetComponent<Crop>();
             }
             return currentCrop;
+        }
+
+        /// <summary>
+        /// 返回工具范围内的杂草
+        /// </summary>
+        /// <param name="tool">物品信息</param>
+        /// <returns></returns>
+        public bool HaveReapableItemsInRadius(Vector3 mouseWorldPos, ItemDetails tool)
+        {
+            itemsInRadius = new List<ReapItem>();
+
+            Collider2D[] colliders = new Collider2D[20];
+
+            Physics2D.OverlapCircleNonAlloc(mouseWorldPos, tool.itemUseRadius, colliders);
+
+            if (colliders.Length > 0)
+            {
+                for (int i = 0; i < colliders.Length; i++)
+                {
+                    if (colliders[i] != null)
+                    {
+                        if (colliders[i].GetComponent<ReapItem>())
+                        {
+                            var item = colliders[i].GetComponent<ReapItem>();
+                            itemsInRadius.Add(item);
+                        }
+                    }
+                }
+            }
+            return itemsInRadius.Count > 0;
         }
 
         /// <summary>

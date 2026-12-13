@@ -47,6 +47,7 @@ public enum PartType
     Water,
     Collect,
     Chop,
+    Reap,
 }
 
 public enum PartName

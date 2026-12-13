@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Mfarm.CropPlant;
+using MFarm.Inventory;
 using MFarm.Map;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -211,6 +212,9 @@ public class CursorManager : MonoBehaviour
                         SetCursorValid();
                     else
                         SetCursorInvalid();
+                    break;
+                case ItemType.ReapTool:
+                    if (GridMapManager.Instance.HaveReapableItemsInRadius(mouseWorldPos, currentItem)) SetCursorValid(); else SetCursorInvalid();
                     break;
                 default:
                     //未实现的物品类型统一标记为不可用，避免状态残留

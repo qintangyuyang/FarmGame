@@ -961,6 +961,18 @@ MonoBehaviour:
   - partType: 3
     partName: 3
     animatorOverrideController: {fileID: 22100000, guid: 807971fd8e6a0a343ad2880fcc3eea29, type: 2}
+  - partType: 7
+    partName: 3
+    animatorOverrideController: {fileID: 22100000, guid: ef05477956ed76943922143e2e369bc3, type: 2}
+  - partType: 7
+    partName: 2
+    animatorOverrideController: {fileID: 22100000, guid: 4f9cd70dc073e2e4c9cbfb8b35cc62d9, type: 2}
+  - partType: 7
+    partName: 0
+    animatorOverrideController: {fileID: 22100000, guid: 923ae27cd66ad2d4d85b60c185fc3aa9, type: 2}
+  - partType: 7
+    partName: 1
+    animatorOverrideController: {fileID: 22100000, guid: 66f883aee4a404145a3f9b99e567d02e, type: 2}
 --- !u!1 &614969300
 GameObject:
   m_ObjectHideFlags: 0
