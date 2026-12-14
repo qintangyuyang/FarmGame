@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: MapData_Field
   m_EditorClassIdentifier: 
   sceneName: 01.Field
+  gridWidth: 101
+  gridHeight: 70
+  originX: -45
+  originY: -45
   tileProperties:
   - tileCoordinate: {x: -20, y: -12}
     gridType: 0
