@@ -172,7 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scheduleData: {fileID: 11400000, guid: 2ee07fa5c79c45c4ca78cadcdd1de3f0, type: 2}
-  currentScene: 02.Home
+  currentScene: 01.Field
   normalSpeed: 2
   isMoving: 0
 --- !u!95 &44656289
@@ -2145,6 +2145,11 @@ MonoBehaviour:
   displayTile: {fileID: 11400000, guid: dcee2a520cd20914088db20ecd1585d9, type: 2}
   displayStartAndFinish: 0
   displayPath: 0
+  nPCMovement: {fileID: 44656288}
+  moveNPC: 0
+  targetScene: 01.Field
+  targetPos: {x: 12, y: -8}
+  stopClip: {fileID: 7400000, guid: 54d560542c0284c169c56cddc7145ac6, type: 2}
 --- !u!114 &2006477097
 MonoBehaviour:
   m_ObjectHideFlags: 0

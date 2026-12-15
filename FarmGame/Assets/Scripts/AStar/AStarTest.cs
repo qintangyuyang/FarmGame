@@ -17,6 +17,13 @@ namespace MFarm.AStar
         public bool displayStartAndFinish;
         public bool displayPath;
 
+        [Header("测试移动NPC")]
+        public NPCMovement nPCMovement;
+        public bool moveNPC;
+        [SceneName] public string targetScene;
+        public Vector2Int targetPos;
+        public AnimationClip stopClip;
+
         private Stack<MovementStep> npcMovementStep;
 
         void Awake()
@@ -28,6 +35,13 @@ namespace MFarm.AStar
         void Update()
         {
             ShowPathOnGridMap();
+
+            if (moveNPC)
+            {
+                moveNPC = false;
+                var schedule = new ScheduleDetails(0, 0, 0, 0, Season.春天, targetScene, targetPos, stopClip, true);
+                nPCMovement.BuildPath(schedule);
+            }
         }
 
         private void ShowPathOnGridMap()
