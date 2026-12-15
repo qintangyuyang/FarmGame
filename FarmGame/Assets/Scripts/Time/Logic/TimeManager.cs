@@ -1,8 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TimeManager : MonoBehaviour
+public class TimeManager : Singleton<TimeManager>
 {
     private int gameSecond, gameMinute, gameHour, gameDay, gameMonth, gameYear;
 
@@ -14,8 +15,11 @@ public class TimeManager : MonoBehaviour
 
     private float tikTime;
 
-    void Awake()
+    public TimeSpan GameTime => new TimeSpan(gameHour, gameMinute, gameSecond);
+
+    protected override void Awake()
     {
+        base.Awake();
         NewGameTime();
     }
 
@@ -45,7 +49,7 @@ public class TimeManager : MonoBehaviour
             }
         }
 
-        if(Input.GetKeyDown(KeyCode.G))
+        if (Input.GetKeyDown(KeyCode.G))
         {
             gameDay++;
             EventHandler.CallGameDayEvent(gameDay, gameSeason);

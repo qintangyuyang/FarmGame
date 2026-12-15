@@ -171,6 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c49a53d22f3ab6c4a95795f12b7f71da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  scheduleData: {fileID: 11400000, guid: 2ee07fa5c79c45c4ca78cadcdd1de3f0, type: 2}
   currentScene: 02.Home
   normalSpeed: 2
   isMoving: 0
