@@ -55,7 +55,6 @@ namespace MFarm.AStar
                     {
                         displayMap.SetTile((Vector3Int)step.gridCoordinate, displayTile);
                     }
-                    Debug.Log("画地图");
                 }
                 else
                 {
