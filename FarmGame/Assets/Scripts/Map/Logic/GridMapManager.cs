@@ -398,7 +398,7 @@ namespace MFarm.Map
 
             foreach (var mapData in mapDataLists)
             {
-                if (mapData.name == sceneName)
+                if (mapData.sceneName == sceneName)
                 {
                     gridDimensions.x = mapData.gridWidth;
                     gridDimensions.y = mapData.gridHeight;
