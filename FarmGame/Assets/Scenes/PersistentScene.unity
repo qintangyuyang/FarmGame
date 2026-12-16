@@ -2149,7 +2149,7 @@ MonoBehaviour:
   nPCMovement: {fileID: 44656288}
   moveNPC: 0
   targetScene: 01.Field
-  targetPos: {x: 12, y: -8}
+  targetPos: {x: -9, y: -1}
   stopClip: {fileID: 7400000, guid: 54d560542c0284c169c56cddc7145ac6, type: 2}
 --- !u!114 &2006477097
 MonoBehaviour:
@@ -2190,6 +2190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05822cc0b22502c44bf6bdc3d0dd9b16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneRouteDate: {fileID: 11400000, guid: edd5d265521919549a9debcf85e0eee0, type: 2}
   npcPositionList:
   - npc: {fileID: 44656287}
     startScene: 01.Field

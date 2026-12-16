@@ -23,6 +23,28 @@ public class TimeManager : Singleton<TimeManager>
         NewGameTime();
     }
 
+    void OnEnable()
+    {
+        EventHandler.BeforeSceneUnloadEvent += OnBeforeSceneUnloadEvent;
+        EventHandler.AfterSceneLoadedEvent += OnAfterSceneLoadedEvent;
+    }
+
+    void OnDisable()
+    {
+        EventHandler.BeforeSceneUnloadEvent -= OnBeforeSceneUnloadEvent;
+        EventHandler.AfterSceneLoadedEvent -= OnAfterSceneLoadedEvent;
+    }
+
+    private void OnAfterSceneLoadedEvent()
+    {
+        gameClickPause = false;
+    }
+
+    private void OnBeforeSceneUnloadEvent()
+    {
+        gameClickPause = true;
+    }
+
     void Start()
     {
         EventHandler.CallGameDateEvent(gameHour, gameDay, gameMonth, gameYear, gameSeason);

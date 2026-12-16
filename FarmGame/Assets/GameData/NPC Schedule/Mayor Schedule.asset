@@ -27,7 +27,7 @@ MonoBehaviour:
     day: 0
     priority: 0
     season: 0
-    targetScene: 01.Field
-    targetGridPosition: {x: -9, y: -9}
+    targetScene: 02.Home
+    targetGridPosition: {x: -9, y: -1}
     clipAtStop: {fileID: 7400000, guid: 54d560542c0284c169c56cddc7145ac6, type: 2}
     interactable: 0
