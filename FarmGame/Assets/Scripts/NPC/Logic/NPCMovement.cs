@@ -40,6 +40,13 @@ public class NPCMovement : MonoBehaviour
     private bool npcMove;
     private bool sceneLoaded;
 
+    //动画计时器
+    private float animationBreakTime;
+    private bool canPlayStopAnimation;
+    private AnimationClip stopAnimationClip;
+    public AnimationClip blankAnimationClip;
+    private AnimatorOverrideController animOverride;
+
     private TimeSpan GameTime => TimeManager.Instance.GameTime;
 
     void Awake()
@@ -49,18 +56,66 @@ public class NPCMovement : MonoBehaviour
         coll = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
         movementSteps = new Stack<MovementStep>();
+
+        animOverride = new AnimatorOverrideController(anim.runtimeAnimatorController);
+        anim.runtimeAnimatorController = animOverride;
+        scheduleSet = new SortedSet<ScheduleDetails>();
+
+        foreach (var schedule in scheduleData.scheduleList)
+        {
+            scheduleSet.Add(schedule);
+        }
     }
 
     void OnEnable()
     {
         EventHandler.AfterSceneLoadedEvent += OnAfterSceneLoadedEvent;
         EventHandler.BeforeSceneUnloadEvent += OnBeforeSceneUnloadEvent;
+
+        EventHandler.GameMinuteEvent += OnGameMinuteEvent;
     }
 
     void OnDisable()
     {
         EventHandler.AfterSceneLoadedEvent -= OnAfterSceneLoadedEvent;
         EventHandler.BeforeSceneUnloadEvent -= OnBeforeSceneUnloadEvent;
+
+        EventHandler.GameMinuteEvent -= OnGameMinuteEvent;
+    }
+
+    private void OnGameMinuteEvent(int minute, int hour, int day, Season season)
+    {
+        int time = (hour * 100) + minute;
+
+        ScheduleDetails matchSchedule = null;
+        foreach (var schedule in scheduleSet)
+        {
+            if (schedule.Time == time)
+            {
+                if (schedule.day != day && schedule.day != 0)
+                    continue;
+                if (schedule.season != season)
+                    continue;
+
+                matchSchedule = schedule;
+            }
+            else if (schedule.Time > time)
+            {
+                break;
+            }
+        }
+        if (matchSchedule != null)
+            BuildPath(matchSchedule);
+    }
+
+    void Update()
+    {
+        if (sceneLoaded)
+            SwitchAnimation();
+
+        //计时器
+        animationBreakTime -= Time.deltaTime;
+        canPlayStopAnimation = animationBreakTime <= 0;
     }
 
     void FixedUpdate()
@@ -107,6 +162,9 @@ public class NPCMovement : MonoBehaviour
         targetGridPosition = currentGridPosition;
     }
 
+    /// <summary>
+    /// 主要移动方法
+    /// </summary>
     private void Movement()
     {
         if (!npcMove)
@@ -124,6 +182,10 @@ public class NPCMovement : MonoBehaviour
 
                 MoveToGridPosition(nextGridPosition, stepTime);
 
+            }
+            else if (!isMoving && canPlayStopAnimation)
+            {
+                StartCoroutine(SetStopAnimation());
             }
         }
 
@@ -177,6 +239,8 @@ public class NPCMovement : MonoBehaviour
     {
         movementSteps.Clear();
         currentSchedule = schedule;
+        targetGridPosition = (Vector3Int)schedule.targetGridPosition;
+        stopAnimationClip = schedule.clipAtStop;
 
         if (schedule.targetScene == currentScene)
         {
@@ -239,6 +303,44 @@ public class NPCMovement : MonoBehaviour
     {
         Vector3 worldPos = grid.CellToWorld(gridPos);
         return new Vector3(worldPos.x + Settings.gridCellSize / 2f, worldPos.y + Settings.gridCellSize / 2f);
+    }
+
+    private void SwitchAnimation()
+    {
+        isMoving = transform.position != GetWorldPosition(targetGridPosition);
+
+        anim.SetBool("isMoving", isMoving);
+        if (isMoving)
+        {
+            anim.SetBool("Exit", true);
+            anim.SetFloat("DirX", dir.x);
+            anim.SetFloat("DirY", dir.y);
+        }
+        else
+        {
+            anim.SetBool("Exit", false);
+        }
+    }
+
+    private IEnumerator SetStopAnimation()
+    {
+        //强制面向镜头
+        anim.SetFloat("DirX", 0);
+        anim.SetFloat("DirY", -1);
+
+        animationBreakTime = Settings.animationBreakTime;
+        if (stopAnimationClip != null)
+        {
+            animOverride[blankAnimationClip] = stopAnimationClip;
+            anim.SetBool("EventAnimation", true);
+            yield return null;
+            anim.SetBool("EventAnimation", false);
+        }
+        else
+        {
+            animOverride[stopAnimationClip] = blankAnimationClip;
+            anim.SetBool("EventAnimation", false);
+        }
     }
 
     #region 设置NPC显示情况

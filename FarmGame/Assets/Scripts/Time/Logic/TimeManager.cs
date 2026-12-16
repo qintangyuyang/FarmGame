@@ -26,7 +26,7 @@ public class TimeManager : Singleton<TimeManager>
     void Start()
     {
         EventHandler.CallGameDateEvent(gameHour, gameDay, gameMonth, gameYear, gameSeason);
-        EventHandler.CallGameMinuteEvent(gameMinute, gameHour);
+        EventHandler.CallGameMinuteEvent(gameMinute, gameHour, gameDay, gameSeason);
     }
 
     void Update()
@@ -125,7 +125,7 @@ public class TimeManager : Singleton<TimeManager>
                 }
                 EventHandler.CallGameDateEvent(gameHour, gameDay, gameMonth, gameYear, gameSeason);
             }
-            EventHandler.CallGameMinuteEvent(gameMinute, gameHour);
+            EventHandler.CallGameMinuteEvent(gameMinute, gameHour, gameDay, gameSeason);
         }
         //Debug.Log("Second:" + gameSecond + "_" + "Minute:" + gameMinute);
     }
