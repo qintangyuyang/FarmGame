@@ -76,9 +76,9 @@ namespace MFarm.AStar
             {
                 for (int y = 0; y < gridHeight; y++)
                 {
-                    //var key = (x + originX) + "x" + (y + originY) + "y" + sceneName;
                     Vector3Int tilePos = new Vector3Int(x + originX, y + originY, 0);
-                    TileDetails tile = GridMapManager.Instance.GetTileDetailsOnMousePosition(tilePos);
+                    var key = tilePos.x + "x" + tilePos.y + "y" + sceneName;
+                    TileDetails tile = GridMapManager.Instance.GetTileDetails(key);
 
                     if (tile != null)
                     {
