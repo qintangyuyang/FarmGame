@@ -2463,6 +2463,30 @@ MonoBehaviour:
   - tileCoordinate: {x: 32, y: -9}
     gridType: 1
     boolTypeValue: 1
+  - tileCoordinate: {x: -12, y: -9}
+    gridType: 3
+    boolTypeValue: 1
+  - tileCoordinate: {x: -12, y: -8}
+    gridType: 3
+    boolTypeValue: 1
+  - tileCoordinate: {x: -12, y: -7}
+    gridType: 3
+    boolTypeValue: 1
+  - tileCoordinate: {x: -11, y: -9}
+    gridType: 3
+    boolTypeValue: 1
+  - tileCoordinate: {x: -10, y: -9}
+    gridType: 3
+    boolTypeValue: 1
+  - tileCoordinate: {x: -9, y: -9}
+    gridType: 3
+    boolTypeValue: 1
+  - tileCoordinate: {x: -9, y: -8}
+    gridType: 3
+    boolTypeValue: 1
+  - tileCoordinate: {x: -9, y: -7}
+    gridType: 3
+    boolTypeValue: 1
   - tileCoordinate: {x: 0, y: -6}
     gridType: 3
     boolTypeValue: 1

@@ -1326,6 +1326,7 @@ MonoBehaviour:
   mapDataLists:
   - {fileID: 11400000, guid: 57a7088375c79344195498aa04f077d2, type: 2}
   - {fileID: 11400000, guid: 322a5e0bbb0f9474b999efd5d40a2544, type: 2}
+  - {fileID: 11400000, guid: 0e5b92e270efaf3458fffd69800571e5, type: 2}
 --- !u!4 &614969302
 Transform:
   m_ObjectHideFlags: 0

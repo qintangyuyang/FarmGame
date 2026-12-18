@@ -35,8 +35,8 @@ MonoBehaviour:
     gotoSceneName: 03.Stall
     scenePathList:
     - sceneName: 03.Stall
-      fromGridCell: {x: 99999, y: 99999}
-      gotoGridCell: {x: 9, y: -11}
-    - sceneName: 01.Field
-      fromGridCell: {x: 3, y: -6}
+      fromGridCell: {x: 4, y: 8}
       gotoGridCell: {x: 99999, y: 99999}
+    - sceneName: 01.Field
+      fromGridCell: {x: 99999, y: 99999}
+      gotoGridCell: {x: -11, y: -8}
